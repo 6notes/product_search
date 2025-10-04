@@ -5,6 +5,10 @@
 This app allows users to search a list of 20 champions based on name/description
 and category/tag filters.
 
+## Demo
+
+https://github.com/user-attachments/assets/eb0a875e-7e74-46a3-a1a7-bdd33ba2120a
+
 ## Setup
 
 - Using Python 3.13.5 and Pip 25.1.1
