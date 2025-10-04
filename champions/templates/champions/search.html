@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>Champion search</title>
+    <link rel="stylesheet" href="{% static 'champions/style.css' %}" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="{% static 'champions/favicons/apple-touch-icon.png' %}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="{% static 'champions/favicons/favicon-32x32.png' %}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="{% static 'champions/favicons/favicon-16x16.png' %}"
+    />
+    <link rel="manifest" href="{% static 'champions/site.webmanifest' %}" />
+  </head>
+  <body>
+    <form action="{% url 'champions:search-results' %}" method="get">
+      {% csrf_token %}
+      <!-- Search bar -->
+      <fieldset>
+        <legend><h1>Champion Search</h1></legend>
+        <section style="padding: 5px">
+          <div class="fieldWrapper">{{form.search_text.as_field_group}}</div>
+          <input id="champion-search-submit" type="submit" value="Search" />
+        </section>
+      </fieldset>
+      <section class="hstack" style="padding: 10px">
+        <!-- Category filter -->
+        <details class="search-filter">
+          <summary>Filter categories</summary>
+          <fieldset>
+            <legend><h1>Categories</h1></legend>
+            <div class="fieldWrapper">{{form.category.as_field_group}}</div>
+          </fieldset>
+        </details>
+        <!-- Tag filter -->
+        <details class="search-filter">
+          <summary>Filter tags</summary>
+          <fieldset>
+            <legend><h1>Tags</h1></legend>
+            <div class="fieldWrapper">{{form.tags.as_field_group}}</div>
+          </fieldset>
+        </details>
+      </section>
+    </form>
+  </body>
+</html>

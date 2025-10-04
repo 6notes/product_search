@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>Search results</title>
+    <link rel="stylesheet" href="{% static 'champions/style.css' %}" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="{% static 'champions/favicons/apple-touch-icon.png' %}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="{% static 'champions/favicons/favicon-32x32.png' %}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="{% static 'champions/favicons/favicon-16x16.png' %}"
+    />
+    <link rel="manifest" href="{% static 'champions/site.webmanifest' %}" />
+  </head>
+  <body style="text-align: center">
+    <h1>Search results</h1>
+    <a href="{% url 'champions:search' %}">Return to search bar</a>
+    <!-- Search result count -->
+    <p style="font-size: 30px">Champion count: {{ object_list.count }}</p>
+    <!-- Search results -->
+    <ul>
+      {% for champion in object_list %}
+      <li>
+        <a
+          href="{% url 'champions:champion' champion.id %}"
+          style="font-size: 30px"
+          >{{ champion.name }}</a
+        >
+      </li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

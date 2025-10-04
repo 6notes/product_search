@@ -1,0 +1,65 @@
+/* General styles */
+section.hstack {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+section.vstack {
+  display: flex;
+  flex-direction: column;
+}
+
+details {
+  box-sizing: border-box;
+}
+
+details summary {
+  font-size: 26px;
+}
+
+ul {
+  padding-left: 0px;
+  list-style-type: none;
+}
+
+li.tag-container {
+  display: inline;
+  border: 2px solid black;
+  border-radius: 10px;
+  padding: 5px;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+ul .tag {
+  display: inline;
+  font-size: 20px;
+}
+
+/* Search bar styles */
+input[type='text'] {
+  box-sizing: border-box;
+  font-size: 30px;
+  width: 100%;
+}
+input[type='submit']#champion-search-submit {
+  font-size: 30px;
+  width: 100%;
+}
+
+summary {
+  cursor: pointer;
+}
+
+/* Champion page styles */
+#champion-name {
+  font-size: 50px;
+}
+#champion-category {
+  font-size: 30px;
+}
+#champion-description {
+  font-size: 18px;
+}

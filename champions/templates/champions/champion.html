@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ champion.name }}</title>
+    <link rel="stylesheet" href="{% static 'champions/style.css' %}" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="{% static 'champions/favicons/apple-touch-icon.png' %}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="{% static 'champions/favicons/favicon-32x32.png' %}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="{% static 'champions/favicons/favicon-16x16.png' %}"
+    />
+    <link rel="manifest" href="{% static 'champions/site.webmanifest' %}" />
+  </head>
+  <body style="text-align: center">
+    <!-- Champion page header -->
+    {% if champion %}
+    <a href="{% url 'champions:search' %}">Return to search bar</a>
+    <h1 id="champion-name">{{ champion.name }}</h1>
+    {% else %}
+    <h1 style="font-size: 40px">No champion found</h1>
+    {% endif %}
+    <!-- Champion category -->
+    <h2 id="champion-category">{{ champion.category.name }}</h2>
+    <!-- Champion tags -->
+    <ul>
+      {% for tag in champion.tags.all %}
+      <li class="tag-container">
+        <p class="tag">{{ tag.name }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p id="champion-description">{{ champion.description }}</p>
+  </body>
+</html>
